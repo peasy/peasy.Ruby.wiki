@@ -255,12 +255,43 @@ In our final piece of code, we've wired up our rules in our business service and
 
 In this sample, we have configured both rules to execute regardless of the outcome of one one another. For example, if the NameRule validation fails, the AgeRule will still be evaluated, and vice versa.
 
-What's great about peasy-js rules is that they are extremely flexible and can be written and configured to support almost any scenario imaginable. More information on rules can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).
+What's great about peasy-js rules is that they are extremely flexible and can be written and configured to support almost any scenario imaginable. For example, we could chain the rule's execution in a way that only executes AgeRule in the event that the NameRule validation succeeds, and vice versa.  This is extremely useful when your rules need to acquire data from a data store (a potentially expensive hit).
+
+More information on rules can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).
 
 Testing our business logic
 
-Summary
+Because peasy-js adheres to [SOLID]() programming principles, it becomes very easy to test your business services, commands, and rules.
 
-peasy-js encourages us to write our business logic that is componentized, reusable, scalable, and easily testable.  The side effect of all of this is that it is easy to deploy your code in a multitude of ways.  Further, it makes it almost trivial to migrate to or adopt new frameworks as your current frameworks age.
+Let's look at how we can easily test our [NameRule]().
 
-Plug peasy-samples
+```javascript
+  it("fails when the supplied name is Jimi", () => {
+    var rule = new NameRule("Jimi");
+    rule.validate(() => {
+      expect(rule.valid).toBe(false);
+      expect(rule.association).toEqual("name");
+    });
+  });
+
+  it("succeeds when the supplied name is not Jimi", () => {
+    var rule = new NameRule("James");
+    rule.validate(() => {
+      expect(rule.valid).toBe(true);
+    });
+  });
+```
+
+By keeping our rules simple and focused, not only do they become easy to use, but also extremely easy to test.  This also applies to testing our [business services]() and custom [commands]().  
+
+Testing is a huge topic in and of itself, so for the sake of brevity, I'll leave you with this final piece of code.  Just note that testing your business logic with peasy-js is extremely easy, and many samples can be found [here](https://github.com/peasy/peasy-js-samples/tree/master/spec/business_logic).
+
+#### Want to learn more?
+
+An entire sample application has been written that showcases a middle-tier written with peasy-js.  This business logic is consumed by an Express.js application hosted in Node.js, and exposes a web api.  It's This sample can be viewed [here]().
+
+#### Summary
+
+peasy-js encourages us to write our business logic that is componentized, reusable, scalable, and easily testable.  An awesome side effect of all of this is that it also makes it easy to deploy your code in a multitude of ways.  Lastly, it makes it almost trivial to migrate to or adopt new frameworks as your current frameworks age.
+
+
