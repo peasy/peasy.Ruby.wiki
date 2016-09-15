@@ -119,7 +119,7 @@ Now that we understand the peasy-js actors from a high level and some of the ben
 #### CustomerHttpDataProxy
 
 ```javascript
-var CustomerHttpDataProxy = function() {
+CustomerHttpDataProxy = function() {
 
   var request = require('request');
 
@@ -139,7 +139,6 @@ var CustomerHttpDataProxy = function() {
     );
   };
 };
-
 ```
 
 #### CustomerMongoDataProxy
@@ -163,13 +162,13 @@ var customerDataProxy = function() {
       });
     });
   };
-  
+
 };
 ```
 
-In these data proxy code examples, notice that the data proxies adhere to the same interface, however, abstract away the implementation logic.  This is what allows us to scale our application.  We can see by simply swapping data proxies that we now have a truly reusable middle tier that is completely agnostic of any consuming code (client or server).  This data proxy design concept is really key to achieving scalability and easy testability.
+In these data proxy code examples, notice that the data proxies adhere to the same interface, however, abstract away the implementation logic. This is what allows us to scale our application. We can see by simply swapping data proxies that we now have a truly reusable middle tier that is completely agnostic of any consuming code (client or server). This data proxy design concept is really key to achieving scalability and easy testability.
 
-Lastly notice that for brevity, we've only defined an `insert` function in our data proxies.  However, in a real production environment, we would most likely expose all CRUD operations, and perhaps a few more.  You can see a full implementation of the CustomerMongoDataProxy [here](https://github.com/peasy/peasy-js-samples/blob/master/data_proxies/mongo/customerDataProxy.js).
+Lastly notice that for brevity, we've only defined an insert function in our data proxies. However, in a real production environment, we would most likely expose all CRUD operations, and perhaps a few more. You can see a full implementation of the CustomerMongoDataProxy [here](https://github.com/peasy/peasy-js-samples/blob/master/data_proxies/mongo/customerDataProxy.js).
 
 #### CustomerService
 
@@ -186,13 +185,9 @@ var CustomerService = BusinessService.extend({
 }).service;
 ```
 
-There are a few points of interest in our CustomerService implementation.  
+In this example, we've provided initialization logic for the CustomerService's exposed [insertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommanddata) that whitelists fields before a call to our data proxy's `insert` function is invoked. Each default CRUD operation exposed via our business service implementations expose event hooks associated with each command. These methods can be viewed [here](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance).
 
-First, we use the static BusinessService.`extend` method, which creates a constructor function exposed via the `service` member of the returned object.  You are also free to use ES6 inheritance or prototypal inheritance if you are more comfortable with these approaches.  Samples of both can be found [here](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service).
-
-Next, notice that we've supplied an implementation for `_onInsertCommandIntialization()`.  As previously mentioned, BusinessService is responsible for exposing [commands](https://github.com/peasy/peasy-js/wiki/Command) that subject [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) operations (and other logic) to [initialization logic](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-initialization-logic) and [business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) rules via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/command#command-execution-pipeline) before execution.
-
-In this example, we've provided initialization logic for the CustomerService's exposed [insertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommanddata) that whitelists fields before a call to our data proxy's `insert()` function is invoked.  Each default CRUD operation exposed via our business service implementations expose event hooks associated with each command.  These methods can be viewed [here](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance).
+Notice that we use the static BusinessService.`extend` function, which creates a constructor function exposed via the service member of the returned object. You are also free to use ES6 inheritance or prototypal inheritance if you are more comfortable with these approaches. Samples of both can be found [here](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service).
 
 Now that we've defined our initialization logic for our business service's `insertCommand`, let's create a couple of rules and wire them up accordingly:
 
@@ -213,16 +208,6 @@ var NameRule = Rule.extend({
 });
 ```
 
-In our `NameRule`, we simply validate that the supplied name does not equal "Jimi".  There are a few things to point out here with respect to creating a rule.  
-
-First, we use the static Rule.`extend` method, which creates a constructor function for us.  You are also free to use ES6 inheritance or prototypal inheritance if you are more comfortable with these approaches.  Samples of both can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#creating-a-rule).
-
-Next, notice that we've supplied a value ("name") for `association`.  This value associates an instance of the rule with a field.  While not required, this is especially helpful for client side validation binding and server side custom error logging.
-
-In addition, notice that we've supplied an array for `params`.  This value represents the arguments that will be supplied to the constructor of the rule instance.  In addition, these values become accessible in your business logic via the `this` reference.
-
-Finally, we've supplied an implementation for the `onValidate` function.  This implementation is required and requires a call to `invalidate()` when the rule assertion fails.
-
 #### AgeRule
 
 ```javascript
@@ -240,7 +225,7 @@ var AgeRule = Rule.extend({
 });
 ```
 
-In our `AgeRule`, we simply validate that the supplied birthdate is within an expected range.  Like our [`NameRule`](https://github.com/peasy/peasy-js-samples/wiki/Abstracting-your-business-logic-with-peasy-js#namerule) implementation, we supply values for `association` and `params`, and provide the required implementation for `_onValidate`.
+Notice that we use the static Rule.extend method in both code examples, which creates a constructor function for us. You are also free to use ES6 inheritance or prototypal inheritance if you are more comfortable with these approaches. Samples of both can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#creating-a-rule).
 
 Now let's wire them up in our CustomerService:
 
@@ -266,15 +251,16 @@ var CustomerService = BusinessService.extend({
 }).service;
 ```
 
-In our final piece of code, we've wired up our rules in our business service and have injected them into our insert command execution pipeline.  We've done this by supplying an implementation for the `_getRulesForInsertCommand()` function.
+In our final piece of code, we've wired up our rules in our business service and have injected them into our insert command execution pipeline. We've done this by supplying an implementation for the `_getRulesForInsertCommand()` function.
 
-In this sample, we have configured both rules to execute regardless of the outcome of one one another.  For example, if the NameRule validation fails, the AgeRule will still be evaluated, and vice versa.  
+In this sample, we have configured both rules to execute regardless of the outcome of one one another. For example, if the NameRule validation fails, the AgeRule will still be evaluated, and vice versa.
 
-What's great about peasy-js rules is that they are extremely flexible and can be written and configured to support almost any scenario imaginable.  More information on rules can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).
+What's great about peasy-js rules is that they are extremely flexible and can be written and configured to support almost any scenario imaginable. More information on rules can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).
 
+Testing our business logic
 
 Summary
 
-
+peasy-js encourages us to write our business logic that is componentized, reusable, scalable, and easily testable.  The side effect of all of this is that it is easy to deploy your code in a multitude of ways.  Further, it makes it almost trivial to migrate to or adopt new frameworks as your current frameworks age.
 
 Plug peasy-samples
