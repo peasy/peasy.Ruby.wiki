@@ -32,7 +32,7 @@ I know what you're thinking, "ugh, another framework?". Yes, peasy-js is indeed 
 
 Countless hours have been contributed to the design, development, and testing of peasy-js, supporting almost any workflow imaginable. With a low barrier to entry, I'm hopeful that you'll find the small investment in learning to be well worth your time.
 
-If however, you find that peasy-js isn't quite for you, hopefully you gain some insight into how you might implement your own business layer using some of the patterns in the framework.
+If however, you find that peasy-js isn't quite for you, hopefully you gain some insight into how you can implement your own business layer using some of the patterns in the framework.
 
 Let's check out what peasy-js offers us.
 
@@ -113,7 +113,7 @@ Speaking of architecture, let's turn our attention to a potential architecture t
 <img src="https://www.dropbox.com/s/z4wpzflxgf8wwf2/peasy-js.png?dl=0&raw=1" />
 ![Sample Architecture](peasy-js.png)
 
-From left to right, we see that a client application consumes a framework such as Angular, React, Backbone, etc. To achieve maximum scalability, notice that we can simply move the business logic implementation from the UI framework actor implementations (services, controllers, etc.) into its own componentized codebase, or middle-tier.
+From left to right, we see that a client application consumes a framework such as Angular, React, Backbone, etc. To achieve maximum scalability, notice that we can move the business logic implementation from the UI framework actor implementations (services, controllers, etc.) into its own componentized codebase, or middle-tier.
 
 Next, notice that the middle-tier communicates with the web server. This is made possible by the presence of data proxies. Referring to figure [A](#figure-a), the Angular service consuming our business logic instantiates a `CustomerHttpDataProxy`. As a result, when the insert command is executed, it subjects the supplied payload to any business rules that have been configured. In the event of successful validation, the corresponding `insert` function of our data proxy will be invoked, and issue a POST against our configured customer endpoint accordingly.
 
@@ -173,7 +173,7 @@ var customerDataProxy = function() {
 };
 ```
 
-In these data proxy code examples, notice that the data proxies adhere to the same interface, however, abstract away the implementation logic. This is what allows us to scale our application. We can see by simply swapping data proxies that we now have a truly reusable middle tier that is completely agnostic of any consuming code (client or server). This data proxy design concept is really key to achieving scalability and easy testability.
+In these data proxy code examples, notice that the data proxies adhere to the same interface, however, abstract away the implementation logic. This is what allows us to scale our application. We can see by swapping data proxies that we now have a truly reusable middle tier that is completely agnostic of any consuming code (client or server). This data proxy design concept is really key to achieving scalability and easy testability.
 
 Lastly notice that for brevity, we've only defined an insert function in our data proxies. However, in a real production environment, we would most likely expose all CRUD operations, and perhaps a few more. You can see a full implementation of the CustomerMongoDataProxy [here](https://github.com/peasy/peasy-js-samples/blob/master/data_proxies/mongo/customerDataProxy.js).
 
