@@ -44,13 +44,14 @@ Let's check out what peasy-js offers us.
 
 peasy-js encompasses four main actors.  Each actor is outlined below with a brief description and will be covered in more depth throughout the article.
 
-1. **[Business Service](https://github.com/peasy/peasy-js/wiki/BusinessService)** - the actor that represents an entity and is responsible for exposing business functionality via commands. These commands encapsulate CRUD and other business related functions.
+#### 1. [Business Service](https://github.com/peasy/peasy-js/wiki/BusinessService)
+The actor that represents an entity and is responsible for exposing business functionality via commands. These commands encapsulate CRUD and other business related functions.
 
-2. **[Command](https://github.com/peasy/peasy-js/wiki/Command)** - the actor responsible for orchestrating the execution of initialization logic, validation and business rule execution, and command logic (data proxy invocations, workflow logic, etc.), respectively, via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+#### 2. [Command](https://github.com/peasy/peasy-js/wiki/Command) - the actor responsible for orchestrating the execution of initialization logic, validation and business rule execution, and command logic (data proxy invocations, workflow logic, etc.), respectively, via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
-3. **[Rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules)** - the actor that is used to assert something. A rule can be created to represent anything from a validation rule (field length or required), to a business rule (authorization, price validity, etc.). Rules are consumed by commands and can be chained, configured to execute based on a previous rule's execution, etc. Rules can also be configured to execute code based on the result of their execution.
+#### 3. [Rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) - the actor that is used to assert something. A rule can be created to represent anything from a validation rule (field length or required), to a business rule (authorization, price validity, etc.). Rules are consumed by commands and can be chained, configured to execute based on a previous rule's execution, etc. Rules can also be configured to execute code based on the result of their execution.
 
-4. **[Data Proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy)** - the actor within the peasy-js framework responsible for data storage and retrieval, that serves as an abstraction layer for data stores that encompass (but not limited to) the following:
+#### 4. [Data Proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) - the actor within the peasy-js framework responsible for data storage and retrieval, that serves as an abstraction layer for data stores that encompass (but not limited to) the following:
 
   * Relational Databases - SQLite, MySQL, Oracle, SQL Server, etc.
   * Document (NoSQL) Databases - MongoDB, VelocityDB, etc.
