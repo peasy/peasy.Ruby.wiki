@@ -265,7 +265,7 @@ Testing our business logic
 
 Because peasy-js adheres to [SOLID]() programming principles, it becomes very easy to test your business services, commands, and rules.
 
-Let's look at how we can easily test our [NameRule](#### NameRule).
+Let's look at how we can easily test our [NameRule](####NameRule).
 
 ```javascript
   it("fails when the supplied name is Jimi", () => {
