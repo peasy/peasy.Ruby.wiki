@@ -1,3 +1,5 @@
+# Abstracting your Business Logic with peasy-js
+
 The javascript ecosystem is one that never rests.  We often rely on flavor-of-the-month frameworks and utilities that quickly go out of style, or no longer provide us with the value that newer frameworks do.  
 
 What's worse is that often times we couple our valuable business logic with framework specific [actors](), making it difficult to adopt or migrate to new technologies.  For example, within the [Angular](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives.
