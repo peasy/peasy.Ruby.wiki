@@ -14,19 +14,19 @@ Lastly, testing can quickly grow complicated when there are too many actors pres
 
 That business logic may even directly consume a data access technology, logger, and other cross-cutting concerns. This leads to code that becomes increasingly difficult to test as we are not only testing our controller action and business logic, but all of the other interspersed code that has little or nothing to do with our business logic.
 
-## So are you proposing that we don't use these frameworks?
+### So are you proposing that we don't use these frameworks?
 
 On the contrary, I believe these frameworks offer tremendous benefit, both on the client and server. What I am proposing, however, is to abstract our business logic into composable units by creating code that is completely agnostic of its consumers.
 
 By componentizing our business logic, we can easily test, swap out, rearrange, reuse, and consume bits within any application architecture using any javascript client, server, and data access technologies and frameworks imaginable.
 
-## peasy-js can help.
+### peasy-js can help.
 
 peasy-js is a middle-tier framework that makes it trivial to whimsically swap out UI, backend, and data access frameworks in your applications by creating your business logic in a composable, reusable, scalable, and testable manner. In other words, peasy-js offers guidance in abstracting our business logic into composable units by authoring code that is completely agnostic of its consumers. 
 
 It promotes creating business logic that is completely decoupled from its consuming technologies and helps to ensure that separation of concerns [separation of concerns (SoC)](https://en.wikipedia.org/wiki/Separation_of_concerns) are adhered to.
 
-## Wait, don't go yet!
+### Wait, don't go yet!
 
 I know what you're thinking, "ugh, another framework?". Yes, peasy-js is indeed a microframework. However, chances are if we venture down the path of componentizing our business logic, that we'll end up writing our own micro framework anyhow.
 
@@ -36,7 +36,7 @@ If however, you find that peasy-js isn't quite for you, hopefully you gain some 
 
 Let's check out what peasy-js offers us.
 
-## peasy-js was designed to provide the following:
+### peasy-js was designed to provide the following:
 
 * Easy to use and flexible business and validation rules engine
 * Scalability and Reusability (decouples business and validation logic from consuming code and frameworks)
@@ -266,7 +266,7 @@ What's great about peasy-js rules is that they are extremely flexible and can be
 
 More information on rules can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).
 
-Testing our business logic
+### Testing our business logic
 
 Because peasy-js adheres to [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)) programming principles, it becomes very easy to test your business services, commands, and rules.
 
@@ -293,11 +293,11 @@ By keeping our rules simple and focused, not only do they become easy to reuse, 
 
 Testing is a huge topic in and of itself, so for the sake of brevity, I'll leave you with this final piece of code.  Just note that testing your business logic with peasy-js is extremely easy, and many samples can be found [here](https://github.com/peasy/peasy-js-samples/tree/master/spec/business_logic).
 
-## Want to learn more?
+### Want to learn more?
 
 An entire sample application has been written that showcases a middle-tier written with peasy-js.  This business logic is consumed by an Express.js application hosted in Node.js, and exposes a web api.  It's This sample can be viewed [here]().
 
-## Summary
+### Summary
 
 peasy-js encourages us to write our business logic that is componentized, reusable, scalable, and easily testable.  An awesome side effect of all of this is that it also makes it easy to deploy your code in a multitude of ways.  Lastly, it makes it almost trivial to migrate to or adopt new frameworks as your current frameworks age.
 
