@@ -1,4 +1,4 @@
-# Abstracting your Business Logic with peasy-js
+# Abstract your Business Logic with peasy-js
 
 The javascript ecosystem is one that never rests.  We often rely on flavor-of-the-month frameworks and utilities that quickly go out of style, or no longer provide us with the value that newer frameworks do.  
 
