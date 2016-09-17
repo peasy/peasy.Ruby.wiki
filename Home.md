@@ -2,15 +2,15 @@
 
 The javascript ecosystem is one that never rests.  We often rely on flavor-of-the-month frameworks and utilities that quickly go out of style, or no longer provide us with the value that newer frameworks do.  
 
-What's worse is that often times we couple our valuable business logic with framework specific [actors](), making it difficult to adopt or migrate to new technologies.  For example, within the [Angular](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives.
+What's worse is that often times we couple our valuable business logic with framework specific participants, making it difficult to adopt or migrate to new technologies.  For example, within the [Angular](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives.
 
 This scenario is present with backend frameworks usage as well. Taking [Sails](http://sailsjs.org/) for example, it is common to disperse our business logic amongst controllers.  In addition, it is also typically common practice to consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/) directly within our business logic.  
 
 These practices not only litter our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns, but also make it challenging to migrate our code to a new framework or adopt new data access technologies.
 
-Further, coupling our logic with framework specific actors makes it difficult to share code between tiers. It'd be smelly to consume angular services or controllers from our express.js controllers, or conversely, our sails controllers from our react stores. Coupling business logic with framework specific actors makes it awkward or difficult to reuse.
+Further, coupling our logic with framework specific participants makes it difficult to share code between tiers. It'd be smelly to consume Angular services or controllers from our express.js controllers, or conversely, our sails controllers from our react stores. Coupling business logic with framework specific participants makes it awkward or difficult to reuse.
 
-Lastly, testing can quickly grow complicated when there are too many actors present in a workflow as it requires a dizzying array of test stubs. Take a controller action in any framework for example. In the controller action, you will most likely find business logic written directly in the action.
+Lastly, testing can quickly grow complicated when there are too many participants present in a workflow as it requires a dizzying array of test stubs. Take a controller action in any framework for example. In the controller action, you will most likely find business logic written directly in the action.
 
 That business logic may even directly consume a data access technology, logger, and other cross-cutting concerns. This leads to code that becomes increasingly difficult to test as we are not only testing our controller action and business logic, but all of the other interspersed code that has little or nothing to do with our business logic.
 
@@ -22,7 +22,7 @@ By componentizing our business logic, we can easily test, swap out, rearrange, r
 
 ### peasy-js can help.
 
-peasy-js is a middle-tier framework that makes it trivial to whimsically swap out UI, backend, and data access frameworks in your applications by creating your business logic in a composable, reusable, scalable, and testable manner. In other words, peasy-js offers guidance in abstracting our business logic into composable units by authoring code that is completely agnostic of its consumers. 
+peasy-js is a middle-tier framework that makes it trivial to whimsically swap out UI, backend, and data access frameworks in our applications by creating business logic in a composable, reusable, scalable, and testable manner. In other words, peasy-js offers guidance in abstracting our business logic into composable units by authoring code that is completely agnostic of its consumers. 
 
 It promotes creating business logic that is completely decoupled from its consuming technologies and helps to ensure that separation of concerns [separation of concerns (SoC)](https://en.wikipedia.org/wiki/Separation_of_concerns) are adhered to.
 
@@ -42,19 +42,19 @@ Let's check out what peasy-js offers us.
 * Scalability and Reusability (decouples business and validation logic from consuming code and frameworks)
 * Easy testability
 
-peasy-js encompasses four main actors.  Each actor is outlined below with a brief description and will be covered in more depth throughout the article.
+peasy-js encompasses four main participants.  Each one is outlined below with a brief description and will be covered in more depth throughout the article.
 
-#### 1. [Business Service](https://github.com/peasy/peasy-js/wiki/BusinessService)
-The actor that represents an entity and is responsible for exposing business functionality via commands. These commands encapsulate CRUD and other business related functions.
+#### 1. [BusinessService](https://github.com/peasy/peasy-js/wiki/BusinessService)
+A BusinessService implementation represents an entity and is responsible for exposing business functionality via commands. These commands encapsulate CRUD and other business related functions.
 
 #### 2. [Command](https://github.com/peasy/peasy-js/wiki/Command)
-The actor responsible for orchestrating the execution of initialization logic, validation and business rule execution, and command logic (data proxy invocations, workflow logic, etc.), respectively, via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+The Command is responsible for orchestrating the execution of initialization logic, validation and business rule execution, and other logic (data proxy invocations, workflow logic, etc.), respectively, via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
 #### 3. [Rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules)
-The actor that is used to assert something. A rule can be created to represent anything from a validation rule (field length or required), to a business rule (authorization, price validity, etc.). Rules are consumed by commands and can be chained, configured to execute based on a previous rule's execution, etc. Rules can also be configured to execute code based on the result of their execution.
+A Rule can be created to represent a validation rule (field length or required) or a business rule (authorization, price validity, etc.). Rules are consumed by commands and can be chained, configured to execute based on a previous rule's execution, etc. Rules can also be configured to execute code based on the result of their execution.
 
-#### 4. [Data Proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy)
-The actor within the peasy-js framework responsible for data storage and retrieval, that serves as an abstraction layer for data stores that encompass (but not limited to) the following:
+#### 4. [DataProxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy)
+The DataProxy is responsible for data storage and retrieval, and serves as an abstraction layer for data stores that encompass (but not limited to) the following:
 
   * Relational Databases - SQLite, MySQL, Oracle, SQL Server, etc.
   * Document (NoSQL) Databases - MongoDB, VelocityDB, etc.
@@ -64,7 +64,7 @@ The actor within the peasy-js framework responsible for data storage and retriev
   * File System
   * In-memory data stores for testing
 
-Here is a sample of what it might look like to consume your business logic written with peasy-js within an [Angular](https://angularjs.org/) service in the client:
+Here is a sample of what it might look like to consume our business logic written with peasy-js within an Angular service in the client:
 
 ##### Figure A
 ```javascript
@@ -106,22 +106,21 @@ Remember that a data proxy is our data access abstraction, and can represent a c
 
 This abstraction allows us to swap out data proxies based on desired system architectures and configurations, while enforcing SoC and lending itself to code sharing across code bases and facilitating easier testing. What may not be immediately obvious is that this approach always subjects our payloads to the same business logic, regardless of the source or destination of our data. This will all reveal itself soon.
 
-From a consumption standpoint, that really is all there is too it. Consuming your business logic developed with peasy-js will introduce a recognizable theme, regardless of your architecture and the technologies that consume it.
+From a consumption standpoint, that really is all there is too it. Consuming our business logic developed with peasy-js will introduce a recognizable theme, regardless of our architecture and the technologies that consume it.
 
-Speaking of architecture, let's turn our attention to a potential architecture that becomes easily achievable when developing our business logic in this manner while exploring the peasy-js actors a bit more in depth.
+Speaking of architecture, let's turn our attention to a potential architecture that becomes easily achievable when developing our business logic in this manner while exploring the peasy-js participants a bit more in depth.
 
-<img src="https://www.dropbox.com/s/z4wpzflxgf8wwf2/peasy-js.png?dl=0&raw=1" />
-![Sample Architecture](peasy-js.png)
+![Sample Architecture](https://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/09/1474121243peasy-js.png)
 
-From left to right, we see that a client application consumes a framework such as Angular, React, Backbone, etc. To achieve maximum scalability, notice that we can move the business logic implementation from the UI framework actor implementations (services, controllers, etc.) into its own componentized codebase, or middle-tier.
+From left to right, we see that a client application consumes a framework such as Angular, React, Backbone, etc. To achieve maximum scalability, notice that we can move the business logic implementation from the UI framework participant implementations (services, controllers, etc.) into its own componentized codebase, or middle-tier.
 
 Next, notice that the middle-tier communicates with the web server. This is made possible by the presence of data proxies. Referring to figure [A](#figure-a), the Angular service consuming our business logic instantiates a `CustomerHttpDataProxy`. As a result, when the insert command is executed, it subjects the supplied payload to any business rules that have been configured. In the event of successful validation, the corresponding `insert` function of our data proxy will be invoked, and issue a POST against our configured customer endpoint accordingly.
 
-Conversely, notice that the same business logic consumed in our front end is also consumed by our node.js application. Referring to figure [B](#figure-b), the express controller consuming our business logic instantiates a `CustomerMongoDataProxy`. However, this time when the insert command is executed, the corresponding `insert` function of our data proxy will issue an INSERT against our database, using the mongodb api or an ORD, such as mongoose.
+Conversely, notice that the same business logic consumed in our front end is also consumed by our node.js application. Referring to figure [B](#figure-b), the express controller consuming our business logic instantiates a `CustomerMongoDataProxy`. However, this time when the insert command is executed, the corresponding `insert` function of our data proxy will issue an INSERT against our database, using the mongodb api or an ORD, such as Mongoose.
 
 Lastly, because our data proxy implementations adhere to the same interface, we can inject them into our business services depending on how we want to deploy our application. In the diagram, the business services consume data proxies that interact with HTTP services on the client. However, once a request is handled by the web api, the same business services hosted by Node.js are injected with data proxies that interact with a database, queue, cache, file system, etc.
 
-Now that we understand the peasy-js actors from a high level and some of the benefits that they provide, let's walk through potential implementations of the actors in our consumption samples.
+Now that we understand the peasy-js participants from a high level and some of the benefits that they provide, let's walk through potential implementations of them from our consumption samples.
 
 #### CustomerHttpDataProxy
 
@@ -262,43 +261,45 @@ In our final piece of code, we've wired up our rules in our business service and
 
 In this sample, we have configured both rules to execute regardless of the outcome of one one another. For example, if the NameRule validation fails, the AgeRule will still be evaluated, and vice versa.
 
-What's great about peasy-js rules is that they are extremely flexible and can be written and configured to support almost any scenario imaginable. For example, we could chain the rule's execution in a way that only executes AgeRule in the event that the NameRule validation succeeds, and vice versa.  This is extremely useful when your rules need to acquire data from a data store (a potentially expensive hit).
+What's great about peasy-js rules is that they are extremely flexible and can be written and configured to support almost any scenario imaginable. For example, we could chain the rule's execution in a way that only executes AgeRule in the event that the NameRule validation succeeds, and vice versa.  This is extremely useful when our rules need to acquire data from a data store (a potentially expensive hit).
 
 More information on rules can be found [here](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).
 
 ### Testing our business logic
 
-Because peasy-js adheres to [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)) programming principles, it becomes very easy to test your business services, commands, and rules.
+Because peasy-js adheres to [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)) programming principles, it becomes very easy to test our business services, commands, and rules.
 
 Let's look at how we can easily test our [NameRule](#namerule).
 
 ```javascript
-  it("fails when the supplied name is Jimi", () => {
-    var rule = new NameRule("Jimi");
-    rule.validate(() => {
-      expect(rule.valid).toBe(false);
-      expect(rule.association).toEqual("name");
-    });
+it("fails when the supplied name is Jimi", () => {
+  var rule = new NameRule("Jimi");
+  rule.validate(() => {
+    expect(rule.valid).toBe(false);
+    expect(rule.association).toEqual("name");
   });
+});
 
-  it("succeeds when the supplied name is not Jimi", () => {
-    var rule = new NameRule("James");
-    rule.validate(() => {
-      expect(rule.valid).toBe(true);
-    });
+it("succeeds when the supplied name is not Jimi", () => {
+  var rule = new NameRule("James");
+  rule.validate(() => {
+    expect(rule.valid).toBe(true);
   });
+});
 ```
 
 By keeping our rules simple and focused, not only do they become easy to reuse, but also extremely easy to test.  This also applies to testing our [business services](#1-business-service) and custom [commands](#2-command).  
 
-Testing is a huge topic in and of itself, so for the sake of brevity, I'll leave you with this final piece of code.  Just note that testing your business logic with peasy-js is extremely easy, and many samples can be found [here](https://github.com/peasy/peasy-js-samples/tree/master/spec/business_logic).
+Testing is a large topic in and of itself, so this is a good ending point for the article.  Just note that testing our business logic with peasy-js is extremely easy, and many test samples can be found [here](https://github.com/peasy/peasy-js-samples/tree/master/spec/business_logic).
 
 ### Want to learn more?
 
-An entire sample application has been written that showcases a middle-tier written with peasy-js.  This business logic is consumed by an Express.js application hosted in Node.js, and exposes a web api.  It's This sample can be viewed [here]().
+A simple browser example can be viewed on [plnkr](http://plnkr.co/edit/IszynC?p=info) that covers everything discussed in this article.
+
+However, an entire [sample application](https://github.com/peasy/peasy-js-samples) has been written that showcases a middle-tier written with peasy-js.  This business logic is consumed by an Express.js application hosted in Node.js, and exposes a web api.  The sample is easy to run and is accompanied by documentation to help get you up and running in minutes.
 
 ### Summary
 
-peasy-js encourages us to write our business logic that is componentized, reusable, scalable, and easily testable.  An awesome side effect of all of this is that it also makes it easy to deploy your code in a multitude of ways.  Lastly, it makes it almost trivial to migrate to or adopt new frameworks as your current frameworks age.
+peasy-js encourages us to write our business logic that is componentized, reusable, scalable, and easily testable.  A beneficial side effect of this makes it easy to deploy our code in a multitude of ways.  Lastly, it makes it almost trivial to migrate to or adopt new frameworks as our current frameworks age.
 
 
