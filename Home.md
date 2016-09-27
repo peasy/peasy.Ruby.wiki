@@ -1,20 +1,10 @@
 The javascript ecosystem is one that never rests.  We often rely on flavor-of-the-month frameworks and utilities that quickly go out of style, or no longer provide us with the value that newer frameworks do.  
 
-What's worse is that often times we couple our valuable business logic with framework specific participants, making it difficult to adopt or migrate to new technologies.  For example, within the [Angular](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives.
+What's worse is that often times we couple our valuable business logic with framework specific participants, making it difficult to adopt or migrate to new technologies.  
 
-This scenario is present with backend frameworks usage as well. Taking [Sails](http://sailsjs.org/) for example, it is common to disperse our business logic amongst controllers.  
+For example, within the [Angular](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives. This scenario is present with backend frameworks usage as well. Taking [Sails](http://sailsjs.org/) for example, it is common to disperse our business logic amongst controllers.  
 
-In addition, it is also typically common practice to consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/) directly within our business logic.  
-
-### Why are these practices bad?
-
-Because they litter our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns resulting in code bases and software that don't scale well, as well as making it challenging to migrate to or adopt new frameworks and data access technologies.
-
-Coupling our business logic with framework specific participants also makes it difficult to share code between tiers. It'd be smelly to consume Angular services or controllers from our Express.js controllers, or conversely, our Sails controllers from our React stores. 
-
-In addition, testing can quickly grow complicated when there are too many participants present in a workflow as it requires a dizzying array of test stubs. Take a controller action in any framework for example. In the controller action, you will most likely find business logic written directly in the action.
-
-That business logic may even directly consume a data access technology, logger, and other cross-cutting concerns. This leads to code that becomes increasingly difficult to test as we are not only testing our controller action and business logic, but all of the other interspersed code that has little or nothing to do with our business logic.
+In addition, it is also typically common practice to consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/)  and other [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns directly within our business logic.  This can lead to code that is difficult to test and scale, as well as making it challenging to migrate to or adopt new frameworks and data access technologies.
 
 ### So are you proposing that we don't use these frameworks?
 
