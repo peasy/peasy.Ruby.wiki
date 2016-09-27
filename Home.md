@@ -4,11 +4,13 @@ What's worse is that often times we couple our valuable business logic with fram
 
 This scenario is present with backend frameworks usage as well. Taking [Sails](http://sailsjs.org/) for example, it is common to disperse our business logic amongst controllers.  In addition, it is also typically common practice to consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/) directly within our business logic.  
 
+### Why is this bad?
+
 These practices not only litter our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns, but also make it challenging to migrate our code to a new framework or adopt new data access technologies.
 
-Further, coupling our logic with framework specific participants makes it difficult to share code between tiers. It'd be smelly to consume Angular services or controllers from our Express.js controllers, or conversely, our Sails controllers from our React stores. Coupling business logic with framework specific participants makes it awkward or difficult to reuse.
+Coupling our logic with framework specific participants also makes it difficult to share code between tiers. It'd be smelly to consume Angular services or controllers from our Express.js controllers, or conversely, our Sails controllers from our React stores. Coupling business logic with framework specific participants makes it awkward or difficult to reuse.
 
-Lastly, testing can quickly grow complicated when there are too many participants present in a workflow as it requires a dizzying array of test stubs. Take a controller action in any framework for example. In the controller action, you will most likely find business logic written directly in the action.
+In addition, testing can quickly grow complicated when there are too many participants present in a workflow as it requires a dizzying array of test stubs. Take a controller action in any framework for example. In the controller action, you will most likely find business logic written directly in the action.
 
 That business logic may even directly consume a data access technology, logger, and other cross-cutting concerns. This leads to code that becomes increasingly difficult to test as we are not only testing our controller action and business logic, but all of the other interspersed code that has little or nothing to do with our business logic.
 
