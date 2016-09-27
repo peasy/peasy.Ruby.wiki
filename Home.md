@@ -1,12 +1,10 @@
 The javascript ecosystem is one that never rests.  We often rely on flavor-of-the-month frameworks and utilities that quickly go out of style, or no longer provide us with the value that newer frameworks do.  
 
-What's worse is that often times we couple our valuable business logic with framework specific participants, making it difficult to adopt or migrate to new technologies.  
+What's worse is that often times we couple our valuable business logic with framework specific participants. For example, within the [Angular](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives. 
 
-For example, within the [Angular](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives. 
+This scenario is present with backend frameworks usage as well, where it is typically common practice to litter our [Sails]() controller actions with business logic, and within this business logic, directly consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/) and other [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern).  
 
-This scenario is present with backend frameworks usage as well, where it is typically common practice to consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/) and other [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns directly within our business logic.  
-
-This coupling generally leads to code that is difficult to reuse, scale, and test.
+This coupling generally leads to code that is difficult to reuse, scale, test, while making it difficult to adopt or migrate to new technologies.
 
 ### So are you proposing that we don't use these frameworks?
 
