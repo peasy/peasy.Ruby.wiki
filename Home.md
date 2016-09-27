@@ -4,7 +4,7 @@ What's worse is that often times we couple our valuable business logic with fram
 
 For example, within the [Angular](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives. This scenario is present with backend frameworks usage as well. Taking [Sails](http://sailsjs.org/) for example, it is common to disperse our business logic amongst controllers.  
 
-In addition, it is also typically common practice to consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/)  and other [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns directly within our business logic.  This can lead to code that is difficult to test and scale, as well as making it challenging to migrate to or adopt new frameworks and data access technologies.
+In addition, it is also typically common practice to consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/)  and other [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns directly within our business logic.  This coupling generally leads to code that is difficult to test and scale, as well as making it challenging to migrate to or adopt new frameworks and data access technologies.
 
 ### So are you proposing that we don't use these frameworks?
 
