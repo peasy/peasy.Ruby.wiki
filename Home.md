@@ -2,9 +2,9 @@ The javascript ecosystem is one that never rests.  We often rely on flavor-of-th
 
 What's worse is that often times we couple our valuable business logic with framework specific participants, making it difficult to adopt or migrate to new technologies.  
 
-For example, within the [Angular](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives. This scenario is present with backend frameworks usage as well. Taking [Sails](http://sailsjs.org/) for example, it is common to disperse our business logic amongst controllers.  
+For example, within the [Angular](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives. 
 
-In addition, it is also typically common practice to consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/)  and other [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns directly within our business logic.  This coupling generally leads to code that is difficult to test and scale.
+This scenario is present with backend frameworks usage as well, where it is typically common practice to consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/) and other [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns directly within our business logic.  This coupling generally leads to code that is difficult to test and scale.
 
 ### So are you proposing that we don't use these frameworks?
 
@@ -291,5 +291,3 @@ In addition, an entire [sample application](https://github.com/peasy/peasy-js-sa
 ### Summary
 
 peasy-js encourages us to write our business logic that is componentized, reusable, scalable, and easily testable.  A beneficial side effect of this makes it easy to deploy our code in a multitude of ways.  Lastly, it makes it almost trivial to migrate to or adopt new frameworks as our current frameworks age.
-
-
