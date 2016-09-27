@@ -2,7 +2,7 @@ The javascript ecosystem is one that never rests.  We often rely on flavor-of-th
 
 What's worse is that often times we couple our valuable business logic with framework specific participants. For example, within the [Angular](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives. 
 
-This is present in the backend as well, where it is typically common practice to litter our [Sails](http://sailsjs.org/) controller actions with business logic, and within this business logic, directly consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/) and other [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern).  
+This is present in the backend as well, where it common to litter our [Sails](http://sailsjs.org/) controller actions with business logic that directly consumes our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/) and other [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern). 
 
 This coupling generally leads to code that is difficult to reuse, scale, test, and adopt or migrate to new technologies.
 
