@@ -8,7 +8,7 @@ In addition, it is also typically common practice to consume our data access log
 
 ### Why are these practices bad?
 
-Because they litter our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns.  As a result, they not only lead to code bases and software that don't scale well, but also make it challenging to migrate to or adopt new frameworks and data access technologies.
+Because they litter our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns resulting in code bases and software that don't scale well and also makes it challenging to migrate to or adopt new frameworks and data access technologies.
 
 Coupling our business logic with framework specific participants also makes it difficult to share code between tiers. It'd be smelly to consume Angular services or controllers from our Express.js controllers, or conversely, our Sails controllers from our React stores. 
 
