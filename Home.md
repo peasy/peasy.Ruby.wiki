@@ -6,7 +6,7 @@ For example, within the [Angular](https://angularjs.org/) domain, it is common t
 
 This scenario is present with backend frameworks usage as well, where it is typically common practice to consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/) and other [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns directly within our business logic.  
 
-This coupling generally leads to code that is difficult to test and scale.
+This coupling generally leads to code that is difficult to reuse, scale, and test.
 
 ### So are you proposing that we don't use these frameworks?
 
