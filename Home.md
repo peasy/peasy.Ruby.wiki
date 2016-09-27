@@ -2,13 +2,15 @@ The javascript ecosystem is one that never rests.  We often rely on flavor-of-th
 
 What's worse is that often times we couple our valuable business logic with framework specific participants, making it difficult to adopt or migrate to new technologies.  For example, within the [Angular](https://angularjs.org/) domain, it is common to disperse business logic across services, controllers, and even directives.
 
-This scenario is present with backend frameworks usage as well. Taking [Sails](http://sailsjs.org/) for example, it is common to disperse our business logic amongst controllers.  In addition, it is also typically common practice to consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/) directly within our business logic.  
+This scenario is present with backend frameworks usage as well. Taking [Sails](http://sailsjs.org/) for example, it is common to disperse our business logic amongst controllers.  
 
-### Why is this bad?
+In addition, it is also typically common practice to consume our data access logic via ORM/ODMs such as [Mongoose](http://mongoosejs.com/) directly within our business logic.  
 
-These practices not only litter our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns, but also make it challenging to migrate our code to a new framework or adopt new data access technologies.
+### Why are these practices bad?
 
-Coupling our logic with framework specific participants also makes it difficult to share code between tiers. It'd be smelly to consume Angular services or controllers from our Express.js controllers, or conversely, our Sails controllers from our React stores. Coupling business logic with framework specific participants makes it awkward or difficult to reuse.
+These practices are bad because they litter our business logic with [cross-cutting](https://en.wikipedia.org/wiki/Cross-cutting_concern) concerns.  These not only lead to code bases and software that don't scale well, but also make it challenging to migrate to or adopt new frameworks and data access technologies.
+
+Coupling our business logic with framework specific participants also makes it difficult to share code between tiers. It'd be smelly to consume Angular services or controllers from our Express.js controllers, or conversely, our Sails controllers from our React stores. 
 
 In addition, testing can quickly grow complicated when there are too many participants present in a workflow as it requires a dizzying array of test stubs. Take a controller action in any framework for example. In the controller action, you will most likely find business logic written directly in the action.
 
@@ -22,9 +24,7 @@ By componentizing our business logic, we can easily test, swap out, rearrange, r
 
 ### peasy-js can help.
 
-peasy-js is a middle-tier framework that makes it trivial to whimsically swap out UI, backend, and data access frameworks in our applications by creating business logic in a composable, reusable, scalable, and testable manner. In other words, peasy-js offers guidance in abstracting our business logic into composable units by authoring code that is completely agnostic of its consumers. 
-
-It promotes creating business logic that is completely decoupled from its consuming technologies and helps to ensure that [separation of concerns (SoC)](https://en.wikipedia.org/wiki/Separation_of_concerns) are adhered to.
+peasy-js is a middle-tier framework that makes it trivial to whimsically swap out UI, backend, and data access frameworks in our applications by creating business logic in a composable, reusable, scalable, and testable manner. In other words, peasy-js offers guidance in abstracting our business logic into composable units by authoring code that adheres to [separation of concerns (SoC)](https://en.wikipedia.org/wiki/Separation_of_concerns).
 
 ### Wait, don't go yet!
 
